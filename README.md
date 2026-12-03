@@ -12,9 +12,17 @@ Private CLI package and release manager for internal laboratory software, develo
 - **Simple Publishing (`nom publish`)**: Reads a lightweight `nom.toml` manifest in any project root, packs a `.tar.gz` archive, computes SHA-256, and uploads to `/api/v2/tools/<slug>/upload/`.
 - **Self-Update (`nom self-update`)**: Updates `nom` itself through the same release channel.
 
-## Usage
+## Installation
 
-### Lab Members
+### Quick Install (macOS Apple Silicon & Linux x86_64 — no Rust required)
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/berameric/nom/main/install.sh | sh
+```
+
+### Usage
+
+#### Lab Members
 
 ```sh
 nom login                 # Authorize via browser (30-day token)
