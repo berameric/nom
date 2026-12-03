@@ -54,6 +54,7 @@ pub fn pack_binary_targz(binary_path: &Path, archive_bin_name: &str) -> Result<(
     {
         let enc = GzEncoder::new(&mut out, Compression::default());
         let mut tar = Builder::new(enc);
+        tar.sparse(false);
         let mut f = File::open(binary_path)
             .map_err(|e| format!("Failed to open {}: {}", binary_path.display(), e))?;
         tar.append_file(archive_bin_name, &mut f)
@@ -92,7 +93,8 @@ pub fn install_payload(
 
         for entry_res in entries {
             let mut entry = entry_res.map_err(|e| format!("Corrupt tar entry: {}", e))?;
-            if !entry.header().entry_type().is_file() {
+            let entry_type = entry.header().entry_type();
+            if !entry_type.is_file() && !entry_type.is_gnu_sparse() {
                 continue;
             }
             let file_name = entry
