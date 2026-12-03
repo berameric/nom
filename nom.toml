@@ -1,0 +1,4 @@
+name = "nom"
+description = "Nano-Opto Lab private app manager"
+kind = "cli"
+bin = "target/release/nom"
